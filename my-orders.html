@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Orders — ShopHeaven</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',sans-serif; }
+    body { background:#f6f8fb; padding:24px; }
+    .container { max-width:900px; margin:0 auto; }
+    .card { background:#fff; border-radius:18px; padding:32px; border:1px solid #eaedf2; margin-bottom:16px; }
+    .card h1 { font-size:26px; font-weight:800; color:#0b1a2e; }
+    .card .sub { color:#6b7a8e; font-size:14px; margin-bottom:16px; }
+    .order-item { border:1px solid #eaedf2; border-radius:12px; padding:16px 20px; margin-bottom:12px; background:#fafbfc; }
+    .order-item .head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+    .order-item .order-id { font-weight:700; color:#0b1a2e; }
+    .order-item .status { padding:4px 16px; border-radius:20px; font-size:12px; font-weight:600; color:#fff; }
+    .status-pending { background:#f59e0b; }
+    .status-processing { background:#3b82f6; }
+    .status-delivered { background:#22c55e; }
+    .status-cancelled { background:#dc2626; }
+    .order-item .details { font-size:14px; color:#6b7a8e; margin-top:6px; }
+    .order-item .total { font-weight:700; color:#0b1a2e; }
+    .empty { text-align:center; padding:40px; color:#6b7a8e; }
+    .empty a { color:#1f3a5f; font-weight:600; text-decoration:none; }
+    .toast { position:fixed; bottom:30px; right:30px; background:#22c55e; color:#fff; padding:14px 28px; border-radius:40px; font-weight:600; display:none; z-index:999; }
+    .toast.error { background:#dc2626; }
+    .logout-btn { background:#e8ecf2; color:#1e293b; padding:8px 20px; border:none; border-radius:8px; cursor:pointer; font-weight:500; }
+    .logout-btn:hover { background:#d0d6e0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:4px;">
+        <h1>📦 My Orders</h1>
+        <div>
+          <a href="index.html" style="color:#1f3a5f; font-weight:500; text-decoration:none; margin-right:14px;">← Back</a>
+          <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+      </div>
+      <p class="sub">View all your orders and track status.</p>
+      <div id="ordersContainer">
+        <div class="empty">Loading...</div>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast">✅ Success!</div>
+
+  <script>
+    function getLoggedInUser() {
+      const user = JSON.parse(localStorage.getItem('user') || 'null');
+      return user;
+    }
+
+    async function loadOrders() {
+      const user = getLoggedInUser();
+      const container = document.getElementById('ordersContainer');
+
+      if (!user) {
+        container.innerHTML = `
+          <div class="empty">
+            <p>Please <a href="login.html">login</a> to see your orders.</p>
+          </div>
+        `;
+        return;
+      }
+
+      try {
+        const res = await fetch(`api.php?action=myOrders&phone=${user.phone}`);
+        const orders = await res.json();
+
+        if (!orders.length) {
+          container.innerHTML = `
+            <div class="empty">
+              <p>No orders found.</p>
+              <a href="index.html">Start Shopping →</a>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = orders.map(order => `
+          <div class="order-item">
+            <div class="head">
+              <span class="order-id">#${order.orderId || 'SH-0000'}</span>
+              <span class="status status-${(order.status || 'pending').toLowerCase()}">${order.status || 'Pending'}</span>
+              <span style="font-size:13px;color:#6b7a8e;">${new Date(order.orderDate).toLocaleDateString()}</span>
+            </div>
+            <div class="details">
+              <span>${order.items.map(i => i.name).join(', ')}</span>
+              <span style="float:right;" class="total">৳${(order.total || 0).toLocaleString()}</span>
+            </div>
+            <div style="font-size:13px;color:#6b7a8e;margin-top:4px;">
+              ${order.paymentMethod || 'COD'} • ${order.address || ''}
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        container.innerHTML = `<div class="empty">❌ Failed to load orders.</div>`;
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('user');
+      window.location.href = 'index.html';
+    }
+
+    function showToast(msg, isError = false) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = 'toast' + (isError ? ' error' : '');
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 3000);
+    }
+
+    loadOrders();
+  </script>
+</body>
+</html>

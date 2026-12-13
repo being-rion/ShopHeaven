@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order Confirmed — ShopHeaven</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',sans-serif; }
+    body { background:#f6f8fb; display:flex; justify-content:center; align-items:center; min-height:100vh; padding:24px; }
+    .card { background:#fff; border-radius:16px; padding:48px; border:1px solid #edf2f7; max-width:500px; text-align:center; }
+    .card .icon { font-size:64px; margin-bottom:16px; }
+    .card h1 { font-size:28px; font-weight:800; color:#0b1424; margin-bottom:8px; }
+    .card p { color:#8899aa; margin-bottom:16px; line-height:1.6; }
+    .card .order-id { background:#fafbfc; padding:12px; border-radius:8px; font-size:18px; font-weight:700; color:#1f3a5f; border:1px solid #edf2f7; margin:16px 0; }
+    .btn { display:inline-block; padding:12px 32px; background:#1f3a5f; color:#fff; border:none; border-radius:8px; font-weight:600; text-decoration:none; margin-top:8px; transition:0.2s; }
+    .btn:hover { background:#0b1f37; }
+    .btn-secondary { background:#e8ecf2; color:#111827; margin-left:8px; }
+    .btn-secondary:hover { background:#d0d6e0; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">✅</div>
+    <h1>Order Placed!</h1>
+    <p>Your order has been successfully placed. We will contact you shortly.</p>
+    <div class="order-id" id="orderId">Order #SH-0000</div>
+    <p style="font-size:14px;">We have sent a confirmation to your email (if provided).</p>
+    <div>
+      <a href="my-orders.html" class="btn">📦 My Orders</a>
+      <a href="index.html" class="btn btn-secondary">← Continue Shopping</a>
+    </div>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const orderId = params.get('orderId') || 'SH-0000';
+    document.getElementById('orderId').textContent = 'Order #' + orderId;
+  </script>
+</body>
+</html>

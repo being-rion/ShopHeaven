@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Details — ShopHeaven</title>
+  <script src="data-loader.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f6f8fb;
+      color: #111827;
+      line-height: 1.6;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== TOP BAR ===== */
+    .topbar {
+      background: #0b1424;
+      color: #9aa9bb;
+      font-size: 12px;
+      padding: 6px 0;
+      border-bottom: 1px solid #1e2a3e;
+    }
+    .topbar .inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+    .topbar a {
+      color: #9aa9bb;
+      margin-left: 18px;
+      transition: 0.2s;
+      font-weight: 400;
+    }
+    .topbar a:hover {
+      color: #6b9af0;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      background: #ffffff;
+      padding: 14px 0;
+      border-bottom: 1px solid #edf2f7;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .navbar .inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0b1424;
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      color: #1f3a5f;
+    }
+    .logo small {
+      display: block;
+      font-size: 10px;
+      font-weight: 400;
+      color: #8899aa;
+      letter-spacing: 0.3px;
+      margin-top: -2px;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .nav-actions a {
+      font-size: 13px;
+      font-weight: 500;
+      color: #334455;
+      transition: 0.2s;
+    }
+    .nav-actions a:hover {
+      color: #1f3a5f;
+    }
+    .nav-actions .cart {
+      background: #1f3a5f;
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+    .nav-actions .cart:hover {
+      background: #0b1f37;
+    }
+    .cart-count {
+      background: #c0392b;
+      color: #fff;
+      border-radius: 50%;
+      padding: 0 8px;
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    /* ===== PRODUCT DETAIL ===== */
+    .product-detail {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin: 40px 0 60px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+      border: 1px solid #edf2f7;
+    }
+    .product-detail .image-wrap {
+      background: #f1f4f9;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 400px;
+    }
+    .product-detail .image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      max-height: 500px;
+    }
+    .product-detail .info .seller {
+      font-size: 13px;
+      color: #1f3a5f;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .product-detail .info .seller .check {
+      color: #27ae60;
+    }
+    .product-detail .info h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #0b1424;
+      margin: 4px 0 8px;
+      line-height: 1.2;
+    }
+    .product-detail .info .rating {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 4px 0 12px;
+    }
+    .product-detail .info .rating .stars {
+      color: #f59e0b;
+      font-size: 18px;
+      letter-spacing: 2px;
+    }
+    .product-detail .info .rating .count {
+      color: #8899aa;
+      font-size: 14px;
+    }
+    .product-detail .info .price {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 8px 0 12px;
+    }
+    .product-detail .info .price .new {
+      font-size: 32px;
+      font-weight: 800;
+      color: #c0392b;
+    }
+    .product-detail .info .price .old {
+      font-size: 18px;
+      color: #99aabb;
+      text-decoration: line-through;
+    }
+    .product-detail .info .price .discount {
+      background: #c0392b;
+      color: #fff;
+      padding: 2px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .product-detail .info .stock {
+      font-size: 14px;
+      color: #27ae60;
+      font-weight: 600;
+      margin: 6px 0 12px;
+    }
+    .product-detail .info .stock .sold {
+      color: #e67e22;
+    }
+    .product-detail .info .desc {
+      font-size: 16px;
+      color: #445566;
+      line-height: 1.8;
+      margin: 12px 0 20px;
+      padding: 16px 0;
+      border-top: 1px solid #edf2f7;
+      border-bottom: 1px solid #edf2f7;
+    }
+    .product-detail .info .add-btn {
+      padding: 14px 40px;
+      background: #1f3a5f;
+      color: #fff;
+      border: none;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.25s;
+      letter-spacing: 0.3px;
+    }
+    .product-detail .info .add-btn:hover {
+      background: #0b1f37;
+    }
+    .product-detail .info .back-btn {
+      display: inline-block;
+      margin-top: 16px;
+      color: #1f3a5f;
+      font-weight: 500;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+    .product-detail .info .back-btn:hover {
+      color: #0b1f37;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #0b1424;
+      color: #9aa9bb;
+      padding: 40px 0 24px;
+      margin-top: 40px;
+      border-top: 1px solid #1a2a44;
+    }
+    .footer .inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 32px;
+    }
+    .footer h4 {
+      color: #d0dbe8;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .footer a {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+      transition: 0.2s;
+      color: #9aa9bb;
+    }
+    .footer a:hover {
+      color: #7aa5f0;
+    }
+    .footer .copy {
+      text-align: center;
+      padding-top: 20px;
+      margin-top: 24px;
+      border-top: 1px solid #1a2a44;
+      font-size: 12px;
+      color: #667788;
+    }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #27ae60;
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+      z-index: 9999;
+      display: none;
+      font-size: 14px;
+      animation: fadeUp 0.3s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .product-detail {
+        grid-template-columns: 1fr;
+        padding: 24px;
+        gap: 24px;
+      }
+      .product-detail .info h1 {
+        font-size: 24px;
+      }
+      .product-detail .info .price .new {
+        font-size: 26px;
+      }
+      .product-detail .image-wrap {
+        min-height: 250px;
+      }
+      .topbar .inner { font-size: 10px; padding: 0 16px; }
+      .topbar a { margin-left: 8px; }
+      .navbar .inner { padding: 0 16px; }
+    }
+    @media (max-width: 480px) {
+      .product-detail { padding: 16px; }
+      .product-detail .info h1 { font-size: 20px; }
+      .product-detail .info .price .new { font-size: 22px; }
+      .product-detail .image-wrap { min-height: 200px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="inner">
+      <div>
+        <span style="background:#1f3a5f;color:#fff;padding:1px 10px;border-radius:4px;font-weight:600;font-size:10px;margin-right:4px;">COD</span>
+        Deliver to Dhaka 1209
+        <a href="#">Sell</a>
+        <a href="#">Track Order</a>
+        <a href="#">Help</a>
+      </div>
+      <div>
+        <a href="#" onclick="showLogin()">Sign In</a>
+        <a href="#">Wishlist</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="inner">
+      <div class="logo">
+        Shop<span>Heaven</span>
+        <small>Premium Marketplace</small>
+      </div>
+      <div class="nav-actions">
+        <a href="#" onclick="toggleCart()" class="cart">
+          Cart <span class="cart-count" id="cartCount">0</span>
+        </a>
+        <a href="index.html" style="background:#f1f4f9;padding:6px 16px;border-radius:40px;font-size:12px;font-weight:500;">← Back</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PRODUCT DETAIL -->
+  <div class="container">
+    <div class="product-detail" id="productDetail">
+      <div class="image-wrap">
+        <img id="productImage" src="" alt="Product Image" />
+      </div>
+      <div class="info">
+        <div class="seller" id="productSeller"><span class="check">✓</span> ShopHeaven Store</div>
+        <h1 id="productName">Product Name</h1>
+        <div class="rating">
+          <span class="stars" id="productRating">⭐⭐⭐⭐⭐</span>
+          <span class="count" id="productRatingCount">(4.5)</span>
+        </div>
+        <div class="price">
+          <span class="new" id="productPrice">৳0</span>
+          <span class="old" id="productOldPrice">৳0</span>
+          <span class="discount" id="productDiscount">-0%</span>
+        </div>
+        <div class="stock" id="productStock">🟢 In Stock (0 sold)</div>
+        <div class="desc" id="productDesc">Product description goes here...</div>
+        <button class="add-btn" onclick="addToCartFromDetail()">🛒 Add to Cart</button>
+        <br />
+        <a href="index.html" class="back-btn">← Back to Store</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="inner">
+      <div><h4>ShopHeaven</h4><a href="#">About</a><a href="#">Contact</a></div>
+      <div><h4>Support</h4><a href="#">Help Center</a><a href="#">Returns</a></div>
+      <div><h4>Payment</h4><a href="#">bKash</a><a href="#">Nagad</a></div>
+      <div><h4>Social</h4><a href="#">Facebook</a><a href="#">Instagram</a></div>
+    </div>
+    <div class="copy">© 2026 ShopHeaven — Premium Marketplace</div>
+  </footer>
+
+  <div id="toast" class="toast">✅ Added to cart!</div>
+
+  <script>
+    let currentProduct = null;
+    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+
+    // ===== URL থেকে product id নেওয়া =====
+    function getProductIdFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      return parseInt(params.get('id'));
+    }
+
+    // ===== প্রোডাক্ট লোড করা =====
+    async function loadProduct() {
+      const id = getProductIdFromURL();
+      if (!id) {
+        document.getElementById('productName').textContent = 'Product not found';
+        return;
+      }
+
+      try {
+        const products = await loadProductsData();
+        const product = products.find(p => Number(p.id) === id);
+
+        if (!product) {
+          document.getElementById('productName').textContent = 'Product not found';
+          return;
+        }
+
+        currentProduct = product;
+
+        // ডেটা বসানো
+        document.getElementById('productImage').src = product.image || 'https://picsum.photos/seed/' + product.id + '/600/400';
+        document.getElementById('productImage').alt = product.name;
+        document.getElementById('productName').textContent = product.name;
+        document.getElementById('productSeller').innerHTML = `<span class="check">✓</span> ${product.seller || 'ShopHeaven Store'}`;
+
+        // রেটিং
+        const rating = product.rating || 4.5;
+        const fullStars = Math.floor(rating);
+        const emptyStars = 5 - fullStars;
+        document.getElementById('productRating').textContent = '⭐'.repeat(fullStars) + '☆'.repeat(emptyStars);
+        document.getElementById('productRatingCount').textContent = `(${rating.toFixed(1)})`;
+
+        // দাম
+        const discount = product.discount || Math.floor(Math.random() * 25) + 10;
+        const oldPrice = product.oldPrice || Math.round(product.price / (1 - discount / 100));
+        document.getElementById('productPrice').textContent = '৳' + product.price.toLocaleString();
+        document.getElementById('productOldPrice').textContent = '৳' + oldPrice.toLocaleString();
+        document.getElementById('productDiscount').textContent = '-' + discount + '%';
+
+        // স্টক
+        const stock = product.stock || Math.floor(Math.random() * 70) + 10;
+        const sold = product.sold || Math.floor(Math.random() * stock);
+        document.getElementById('productStock').textContent = '🟢 In Stock (' + sold + '/' + stock + ' sold)';
+
+        // বিবরণ
+        document.getElementById('productDesc').textContent = product.desc || 'Premium quality product from ShopHeaven.';
+
+        updateCartUI();
+
+      } catch (error) {
+        document.getElementById('productName').textContent = 'Failed to load product';
+        console.error(error);
+      }
+    }
+
+    // ===== কার্টে যোগ =====
+    function addToCartFromDetail() {
+      if (!currentProduct) return;
+      const existing = cart.find(item => item.id === currentProduct.id);
+      if (existing) {
+        existing.qty = (existing.qty || 1) + 1;
+      } else {
+        cart.push({ ...currentProduct, qty: 1 });
+      }
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartUI();
+      showToast(currentProduct.name + ' added to cart!');
+    }
+
+    function updateCartUI() {
+      document.getElementById('cartCount').textContent = cart.reduce((s, i) => s + (i.qty || 1), 0);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 2500);
+    }
+
+    function toggleCart() {
+      alert('🛒 Cart page coming soon!');
+    }
+
+    function showLogin() {
+      alert('🔐 Login system coming soon!');
+    }
+
+    loadProduct();
+  </script>
+
+</body>
+</html>
